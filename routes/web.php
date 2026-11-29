@@ -23,6 +23,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::post('/profile/api-key', [ProfileController::class, 'regenerateApiKey'])->name('profile.api-key.regenerate');
 
     // 分析
     Route::get('/analytics', [AnalyticsController::class, 'index'])->name('analytics.index');

@@ -83,3 +83,32 @@ test('correct password must be provided to delete account', function () {
 
     $this->assertNotNull($user->fresh());
 });
+
+test('profile page shows the api key', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->get('/profile')
+        ->assertOk()
+        ->assertSee($user->api_key);
+});
+
+test('api key can be regenerated and the old key stops working', function () {
+    $user = User::factory()->create();
+    $old = $user->api_key;
+
+    $this->actingAs($user)
+        ->post('/profile/api-key')
+        ->assertSessionHasNoErrors()
+        ->assertRedirect('/profile');
+
+    $new = $user->fresh()->api_key;
+    expect($new)->not->toBe($old);
+
+    $this->getJson('/api/v1/me/summary', ['Authorization' => 'Bearer '.$old])->assertUnauthorized();
+    $this->getJson('/api/v1/me/summary', ['Authorization' => 'Bearer '.$new])->assertOk();
+});
+
+test('guests cannot regenerate api key', function () {
+    $this->post('/profile/api-key')->assertRedirect('/login');
+});
