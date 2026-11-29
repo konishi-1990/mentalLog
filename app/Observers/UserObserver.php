@@ -10,9 +10,14 @@ class UserObserver
 {
     /**
      * 作成前：ロール未指定なら既定の一般ユーザロールを割り当てる。
+     * API キーが未設定なら自動生成する（作成経路を問わず必ず付く）。
      */
     public function creating(User $user): void
     {
+        if (empty($user->api_key)) {
+            $user->api_key = User::generateApiKey();
+        }
+
         if (empty($user->role_id)) {
             $user->role_id = Role::firstOrCreate(
                 ['code' => 'user'],

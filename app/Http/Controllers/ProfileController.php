@@ -38,6 +38,16 @@ class ProfileController extends Controller
     }
 
     /**
+     * 外部連携用の API キーを再発行する（古いキーはすぐ無効になる）。
+     */
+    public function regenerateApiKey(Request $request): RedirectResponse
+    {
+        $request->user()->regenerateApiKey();
+
+        return Redirect::route('profile.edit')->with('status', 'api-key-regenerated');
+    }
+
+    /**
      * Delete the user's account.
      */
     public function destroy(Request $request): RedirectResponse

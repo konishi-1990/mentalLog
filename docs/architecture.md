@@ -76,8 +76,10 @@ app/
       UpdateLogRequest.php
       LogFilterRequest.php
       StoreCheckItemRequest.php
+      Api/SummaryRequest.php     # 外部連携 API のパラメータ
     Middleware/
       EnsureUserIsAdmin.php
+      AuthenticateApiKey.php     # 外部連携 API の認証（API キー → ユーザ）
   Models/
     User.php
     Role.php
@@ -113,6 +115,7 @@ database/
     DefaultCheckItemSeeder.php   # ○×項目テンプレ（ユーザ作成時に複製）
 routes/
   web.php
+  api.php                        # 外部連携 API（/api/v1/...）
 ```
 
 ---
@@ -121,6 +124,10 @@ routes/
 
 ### 認証
 - セッションベース（Breeze）。ログイン必須ルートは `auth` ミドルウェアで保護。
+- **外部連携 API**（`routes/api.php`）は API キー認証。`auth.apikey`（`AuthenticateApiKey`）が
+  `Authorization: Bearer` / `X-API-Key` のキーでユーザを特定し、`$request->user()` にセットする。
+  セッションのログイン状態は見ない。無効ユーザは 401。`throttle:60,1` を認証より前に置き総当たりも制限する。
+  詳細は `api.md`。
 
 ### 認可（ロール）
 - `users.role_id` により **システム管理者 / 一般ユーザ** を判定。
@@ -192,6 +199,7 @@ sequenceDiagram
 - 機微情報（メンタル状態）を扱うため、認可を厳格化。
 - CSRF（Laravel標準）、パスワードハッシュ（bcrypt/argon）、Mass Assignment対策（`$fillable`）。
 - ログ出力に本文テキストを残さない。
+- 外部連携 API は記録状況の集計値のみ返し、ログ本文は返さない。API キーは平文保存（再表示のため）なので、漏洩時は再発行で無効化する。
 - 管理者による全件参照は要件だが、監査ログ（誰が閲覧したか）は将来拡張候補。
 
 ---

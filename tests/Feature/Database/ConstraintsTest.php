@@ -100,3 +100,10 @@ it('起きたときの余裕が範囲外(11)だと保存できない（CHECK制�
     $user = User::factory()->create();
     Log::factory()->for($user)->create(['morning_capacity' => 11]);
 })->throws(QueryException::class);
+
+it('API キーは重複できない（ユニーク制約）', function () {
+    $a = User::factory()->create();
+    $b = User::factory()->create();
+
+    $b->forceFill(['api_key' => $a->api_key])->save();
+})->throws(QueryException::class);

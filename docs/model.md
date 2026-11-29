@@ -34,6 +34,7 @@ erDiagram
         bigint    role_id FK
         varchar   email UK
         varchar   password
+        varchar   api_key UK
         boolean   is_active
     }
     logs {
@@ -116,12 +117,13 @@ erDiagram
 | name | varchar(100) | not null | 氏名/表示名 |
 | email | varchar(255) | unique, not null | ログインID |
 | password | varchar(255) | not null | ハッシュ |
+| api_key | varchar(64) | unique, not null | 外部連携 API キー（`ml_` + 乱数48文字）。作成時に自動生成、プロフィールから再発行。平文保存・`#[Hidden]`・一括代入不可 |
 | is_active | boolean | not null default true | 無効化フラグ |
 | email_verified_at | timestamptz | null | |
 | remember_token | varchar(100) | null | |
 | created_at / updated_at | timestamptz | | |
 
-インデックス：`unique(email)`
+インデックス：`unique(email)`、`unique(api_key)`
 
 ---
 
