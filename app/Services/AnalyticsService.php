@@ -658,6 +658,52 @@ class AnalyticsService
     }
 
     /**
+     * 外部連携 API 用の記録状況サマリ。
+     *
+     * - last_logged_on：最新のログ対象日（ログ0件なら null）
+     * - record_rate：今日を含む直近 $days 日の記録率（coverage() をそのまま使う）
+     * - current_missing_days：昨日から遡って未記録が何日続いているか（今日は数えない）
+     *
+     * current_missing_days は coverage() の current_gap を使わない。
+     * current_gap は期間内しか数えないため、$days より長く途切れていると少なく出てしまう。
+     *
+     * @return array{last_logged_on:?string, record_rate:array{rate:float, logged_days:int, total_days:int, from:string, to:string}, current_missing_days:int}
+     */
+    public function apiSummary(User $user, int $days): array
+    {
+        $today = Carbon::today();
+        $yesterday = $today->copy()->subDay();
+        $from = $today->copy()->subDays($days - 1)->format('Y-m-d');
+        $to = $today->format('Y-m-d');
+
+        $coverage = $this->coverage($user, $from, $to);
+
+        $lastLoggedOn = $user->logs()->max('logged_on');
+        $lastBeforeToday = $user->logs()->whereDate('logged_on', '<', $to)->max('logged_on');
+
+        if ($lastBeforeToday !== null) {
+            // 最後に記録した日の翌日〜昨日の日数（昨日に記録があれば 0）
+            $missing = (int) Carbon::parse($lastBeforeToday)->diffInDays($yesterday);
+        } else {
+            // 遡る起点となる記録が無いので、ユーザ作成日〜昨日の日数（作成日が今日なら 0）
+            $start = Carbon::parse($user->created_at ?? $today)->startOfDay();
+            $missing = $start->lte($yesterday) ? (int) $start->diffInDays($yesterday) + 1 : 0;
+        }
+
+        return [
+            'last_logged_on' => $lastLoggedOn === null ? null : Carbon::parse($lastLoggedOn)->format('Y-m-d'),
+            'record_rate' => [
+                'rate' => $coverage['rate'],
+                'logged_days' => $coverage['logged_days'],
+                'total_days' => $coverage['total_days'],
+                'from' => $from,
+                'to' => $to,
+            ],
+            'current_missing_days' => $missing,
+        ];
+    }
+
+    /**
      * 記録率：期間の記録率・最長／直近の未記録連続日数・未記録日一覧・欠測バイアス。
      *
      * 欠測そのものを情報として扱う（入力項目は増やさない）。
