@@ -60,6 +60,22 @@
                     @endforeach
                 </div>
 
+                @if ($recoveryOptions->isNotEmpty())
+                    <fieldset class="mt-4">
+                        <legend class="block text-xs text-gray-500 mb-1">回復行動（いずれかを含む）</legend>
+                        <div class="flex flex-wrap gap-x-4 gap-y-2">
+                            @foreach ($recoveryOptions as $opt)
+                                <label class="inline-flex items-center gap-1.5 text-sm text-gray-700">
+                                    <input type="checkbox" name="recovery[]" value="{{ $opt->id }}" @checked(in_array($opt->id, array_map('intval', $f['recovery'] ?? [])))
+                                           class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                                    {{ $opt->label }}
+                                </label>
+                            @endforeach
+                        </div>
+                        @error('recovery.*') <p class="text-xs text-red-600 mt-1">{{ $message }}</p> @enderror
+                    </fieldset>
+                @endif
+
                 <div class="mt-4 flex items-center gap-2">
                     <button type="submit" class="px-4 py-1.5 text-sm bg-gray-800 text-white rounded-md hover:bg-gray-700">検索</button>
                     <a href="{{ route('logs.index') }}" class="px-4 py-1.5 text-sm text-gray-500 hover:underline">クリア</a>

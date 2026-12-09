@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class LogFilterRequest extends FormRequest
 {
@@ -30,6 +31,15 @@ class LogFilterRequest extends FormRequest
             'mental_min' => $score,
             'mental_max' => $score,
             'user_id' => ['nullable', 'integer', 'exists:users,id'],
+            // 回復行動（複数選択・OR）。回復行動カテゴリの選択肢だけ受け付ける
+            'recovery' => ['nullable', 'array'],
+            'recovery.*' => [
+                'integer',
+                Rule::exists('checklist_options', 'id')->where(fn ($q) => $q->whereIn(
+                    'category_id',
+                    fn ($sub) => $sub->select('id')->from('checklist_categories')->where('code', 'recovery_action'),
+                )),
+            ],
         ];
     }
 }
