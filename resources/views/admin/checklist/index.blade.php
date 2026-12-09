@@ -21,7 +21,7 @@
                                   class="py-3 flex flex-wrap items-center gap-3 bg-white {{ $option->is_active ? '' : 'opacity-50' }}">
                                 @csrf @method('PUT')
                                 <button type="button" data-drag-handle
-                                        class="cursor-grab active:cursor-grabbing touch-none select-none px-1 text-lg leading-none text-gray-500 hover:text-gray-700"
+                                        class="cursor-grab active:cursor-grabbing touch-none select-none px-1 text-lg leading-none text-gray-600 hover:text-gray-700"
                                         title="ドラッグして並べ替え" aria-label="「{{ $option->label }}」をドラッグして並べ替え">⋮⋮</button>
                                 <input type="hidden" name="category_id" value="{{ $category->id }}">
                                 <input type="text" name="label" value="{{ $option->label }}"

@@ -77,14 +77,14 @@
     <details class="bg-white rounded-lg border border-gray-200" @if ($hasExtras) open @endif>
         <summary class="cursor-pointer px-6 py-4 font-semibold text-gray-800">
             くわしく
-            <span class="ml-1 text-xs font-normal text-gray-400">（すべて任意。未入力でも保存できます）</span>
+            <span class="ml-1 text-xs font-normal text-gray-500">（すべて任意。未入力でも保存できます）</span>
         </summary>
         <div class="px-6 pb-6 space-y-5 border-t border-gray-100 pt-5">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
                     <label for="sleep_hours" class="block text-sm font-medium text-gray-700 mb-1">
                         睡眠時間
-                        <span class="ml-1 text-xs font-normal text-gray-400">（時間・0.5刻み）</span>
+                        <span class="ml-1 text-xs font-normal text-gray-500">（時間・0.5刻み）</span>
                     </label>
                     <input type="number" id="sleep_hours" name="sleep_hours" value="{{ $sleepHours }}"
                            min="0" max="24" step="0.5" placeholder="例: 6.5"
@@ -145,7 +145,7 @@
                 {{-- ○のときだけ表示：強度（既定値なし）と内容 --}}
                 <div class="mt-2 space-y-2 {{ $isOn ? '' : 'hidden' }}" data-detail-input>
                     <div class="flex flex-wrap items-center gap-3 text-sm">
-                        <span class="text-xs text-gray-500">強度</span>
+                        <span class="text-xs text-gray-600">強度</span>
                         @foreach (\App\Support\SeverityLevels::options() as $value => $severityLabel)
                             <label class="inline-flex items-center gap-1">
                                 <input type="radio" name="check_items[{{ $item->id }}][severity]" value="{{ $value }}" @checked((string) $severity === (string) $value)>
@@ -160,7 +160,7 @@
                 </div>
             </div>
         @empty
-            <p class="text-sm text-gray-500">○×項目が未設定です。</p>
+            <p class="text-sm text-gray-600">○×項目が未設定です。</p>
         @endforelse
     </section>
 
@@ -169,7 +169,7 @@
         <div class="flex items-center justify-between">
             <h3 class="font-semibold text-gray-800">
                 関わった相手
-                <span class="ml-1 text-xs font-normal text-gray-400">（任意）</span>
+                <span class="ml-1 text-xs font-normal text-gray-500">（任意）</span>
             </h3>
             @if (Route::has('people.index'))
                 <a href="{{ route('people.index') }}" class="text-xs text-indigo-600 hover:underline">相手タグを編集</a>
@@ -193,7 +193,7 @@
                 @error("people_details.{$person->id}") <p class="ml-6 mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
             </div>
         @empty
-            <p class="text-sm text-gray-500">
+            <p class="text-sm text-gray-600">
                 相手タグが未登録です。
                 @if (Route::has('people.index'))
                     <a href="{{ route('people.index') }}" class="text-indigo-600 hover:underline">設定画面</a>から追加できます。
@@ -225,7 +225,7 @@
             <h3 class="font-semibold text-gray-800">{{ $category->name }}</h3>
             @if ($category->description)
                 {{-- 説明文はマスタ側に持たせる（カテゴリ code をブレードに直書きしない） --}}
-                <p class="-mt-2 text-xs text-gray-500">{{ $category->description }}</p>
+                <p class="-mt-2 text-xs text-gray-600">{{ $category->description }}</p>
             @endif
             @foreach ($category->options as $option)
                 @php
@@ -259,7 +259,7 @@
                         <div class="mt-1 ml-6 space-y-1 {{ $checked ? '' : 'hidden' }}" data-effect-inputs>
                             {{-- 既定値を置くと全件同じ値が入って分散が消えるため、初期選択は無し --}}
                             <div class="flex flex-wrap items-center gap-3">
-                                <span class="text-xs text-gray-500">効いた感</span>
+                                <span class="text-xs text-gray-600">効いた感</span>
                                 @foreach (\App\Support\EffectLevels::options() as $score => $levelLabel)
                                     <label class="inline-flex items-center gap-1 text-xs text-gray-600">
                                         <input type="radio" class="border-gray-300 text-indigo-600 focus:ring-indigo-500"
@@ -269,7 +269,7 @@
                                 @endforeach
                             </div>
                             <div class="flex flex-wrap items-center gap-2">
-                                <span class="text-xs text-gray-500">かけた時間</span>
+                                <span class="text-xs text-gray-600">かけた時間</span>
                                 <select name="selection_meta[{{ $option->id }}][duration_min]"
                                         class="rounded-md border-gray-300 text-xs shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
                                     <option value="">未選択</option>
@@ -277,7 +277,7 @@
                                         <option value="{{ $minutes }}" @selected((string) $currentDuration === (string) $minutes)>{{ $bucketLabel }}</option>
                                     @endforeach
                                 </select>
-                                <span class="text-xs text-gray-400">（任意）</span>
+                                <span class="text-xs text-gray-500">（任意）</span>
                             </div>
                             @error("selection_meta.{$option->id}.duration_min") <p class="text-sm text-red-600">{{ $message }}</p> @enderror
                             @error("selection_meta.{$option->id}.effect_score") <p class="text-sm text-red-600">{{ $message }}</p> @enderror
@@ -294,7 +294,7 @@
                 class="inline-flex items-center px-5 py-2 bg-indigo-600 text-white text-sm font-medium rounded-md hover:bg-indigo-700">
             保存する
         </button>
-        <a href="{{ url()->previous() }}" class="text-sm text-gray-500 hover:underline">キャンセル</a>
+        <a href="{{ url()->previous() }}" class="text-sm text-gray-600 hover:underline">キャンセル</a>
     </div>
 </div>
 

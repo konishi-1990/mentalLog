@@ -11,7 +11,7 @@
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="bg-white rounded-lg border border-gray-200 overflow-x-auto">
                 <table class="min-w-full text-sm">
-                    <thead class="bg-gray-50 text-gray-500">
+                    <thead class="bg-gray-50 text-gray-600">
                         <tr>
                             <th class="px-4 py-3 text-left">名前</th>
                             <th class="px-4 py-3 text-left">メール</th>
@@ -30,12 +30,12 @@
                                     @if ($user->is_active)
                                         <span class="text-green-600">有効</span>
                                     @else
-                                        <span class="text-gray-400">無効</span>
+                                        <span class="text-gray-500">無効</span>
                                     @endif
                                 </td>
                                 <td class="px-4 py-3 text-right space-x-3">
                                     <a href="{{ route('admin.users.edit', $user) }}" class="text-indigo-600 hover:underline">編集</a>
-                                    <a href="{{ route('logs.index', ['user_id' => $user->id]) }}" class="text-gray-500 hover:underline">ログ</a>
+                                    <a href="{{ route('logs.index', ['user_id' => $user->id]) }}" class="text-gray-600 hover:underline">ログ</a>
                                 </td>
                             </tr>
                         @endforeach

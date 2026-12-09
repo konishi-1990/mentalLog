@@ -22,11 +22,11 @@
         <label for="{{ $key }}" class="text-sm font-medium text-gray-700">
             {{ $label }}
             @if ($hint)
-                <span class="ml-1 text-xs font-normal text-gray-400">（{{ $hint }}）</span>
+                <span class="ml-1 text-xs font-normal text-gray-500">（{{ $hint }}）</span>
             @endif
         </label>
         <span id="{{ $key }}_out"
-              class="text-sm font-semibold {{ $pending ? 'text-gray-400' : 'text-indigo-600' }}">{{ $pending ? '未入力' : $value }}</span>
+              class="text-sm font-semibold {{ $pending ? 'text-gray-500' : 'text-indigo-600' }}">{{ $pending ? '未入力' : $value }}</span>
     </div>
     <input type="range" id="{{ $key }}" @if (! $pending) name="{{ $key }}" @endif
            data-score-name="{{ $key }}"
@@ -34,7 +34,7 @@
            oninput="this.name = this.dataset.scoreName;
                     const out = document.getElementById('{{ $key }}_out');
                     out.textContent = this.value;
-                    out.classList.remove('text-gray-400');
+                    out.classList.remove('text-gray-500');
                     out.classList.add('text-indigo-600');">
     @error($key) <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
 </div>

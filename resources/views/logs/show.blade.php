@@ -46,12 +46,12 @@
                 <div class="grid grid-cols-3 gap-4 text-center">
                     @foreach ($scores as $field => $meta)
                         <div>
-                            <div class="text-sm text-gray-500 mb-2">{{ $meta['label'] }}</div>
+                            <div class="text-sm text-gray-600 mb-2">{{ $meta['label'] }}</div>
                             @if ($log->$field !== null)
                                 <span class="score-badge {{ $scoreClass($meta['higher_is_better'], $log->$field) }}">{{ $log->$field }}</span>
-                                <span class="text-gray-400 text-sm"> / 10</span>
+                                <span class="text-gray-500 text-sm"> / 10</span>
                             @else
-                                <span class="text-gray-400">—</span>
+                                <span class="text-gray-500">—</span>
                             @endif
                         </div>
                     @endforeach
@@ -63,17 +63,17 @@
                 <h3 class="font-semibold text-gray-800">くわしく</h3>
                 <div class="grid grid-cols-2 gap-4 text-center">
                     <div>
-                        <div class="text-sm text-gray-500 mb-2">睡眠時間</div>
+                        <div class="text-sm text-gray-600 mb-2">睡眠時間</div>
                         @if ($log->sleep_hours !== null)
                             <span class="text-lg font-semibold text-gray-800">{{ rtrim(rtrim((string) $log->sleep_hours, '0'), '.') }}</span>
-                            <span class="text-gray-400 text-sm"> 時間</span>
+                            <span class="text-gray-500 text-sm"> 時間</span>
                         @else
-                            <span class="text-gray-400">—</span>
+                            <span class="text-gray-500">—</span>
                         @endif
                     </div>
                     <div>
-                        <div class="text-sm text-gray-500 mb-2">勤務形態</div>
-                        <span class="{{ $log->day_type ? 'text-gray-800' : 'text-gray-400' }}">
+                        <div class="text-sm text-gray-600 mb-2">勤務形態</div>
+                        <span class="{{ $log->day_type ? 'text-gray-800' : 'text-gray-500' }}">
                             {{ \App\Support\DayTypes::label($log->day_type) ?? '—' }}
                         </span>
                     </div>
@@ -81,12 +81,12 @@
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
                     @foreach ($extraScores as $field => $meta)
                         <div>
-                            <div class="text-sm text-gray-500 mb-2">{{ $meta['label'] }}</div>
+                            <div class="text-sm text-gray-600 mb-2">{{ $meta['label'] }}</div>
                             @if ($log->$field !== null)
                                 <span class="score-badge {{ $scoreClass($meta['higher_is_better'], $log->$field) }}">{{ $log->$field }}</span>
-                                <span class="text-gray-400 text-sm"> / 10</span>
+                                <span class="text-gray-500 text-sm"> / 10</span>
                             @else
-                                <span class="text-gray-400">—</span>
+                                <span class="text-gray-500">—</span>
                             @endif
                         </div>
                     @endforeach
@@ -98,7 +98,7 @@
                 <h3 class="font-semibold text-gray-800 mb-3">ストレス源</h3>
                 @php $onValues = $log->checkItemValues->where('is_on', true); @endphp
                 @if ($onValues->isEmpty())
-                    <p class="text-sm text-gray-400">○の項目はありません。</p>
+                    <p class="text-sm text-gray-500">○の項目はありません。</p>
                 @else
                     <ul class="space-y-1">
                         @foreach ($onValues as $v)
@@ -108,7 +108,7 @@
                                     <span class="ml-1 text-xs px-1.5 py-0.5 rounded bg-gray-100 text-gray-600">{{ \App\Support\SeverityLevels::label($v->severity) }}</span>
                                 @endif
                                 @if ($v->detail_text)
-                                    <span class="text-gray-500">— {{ $v->detail_text }}</span>
+                                    <span class="text-gray-600">— {{ $v->detail_text }}</span>
                                 @endif
                             </li>
                         @endforeach
@@ -120,14 +120,14 @@
             <section class="bg-white rounded-lg border border-gray-200 p-6">
                 <h3 class="font-semibold text-gray-800 mb-3">関わった相手</h3>
                 @if ($log->people->isEmpty())
-                    <p class="text-sm text-gray-400">記録はありません。</p>
+                    <p class="text-sm text-gray-500">記録はありません。</p>
                 @else
                     <ul class="space-y-1">
                         @foreach ($log->people as $person)
                             <li class="text-sm text-gray-700">
                                 <span class="font-medium">{{ $person->name }}</span>
                                 @if ($person->pivot->detail_text)
-                                    <span class="text-gray-500">— {{ $person->pivot->detail_text }}</span>
+                                    <span class="text-gray-600">— {{ $person->pivot->detail_text }}</span>
                                 @endif
                             </li>
                         @endforeach
@@ -138,11 +138,11 @@
             {{-- テキスト --}}
             <section class="bg-white rounded-lg border border-gray-200 p-6 space-y-4">
                 <div>
-                    <div class="text-sm text-gray-500 mb-1">今日一番きつかったこと</div>
+                    <div class="text-sm text-gray-600 mb-1">今日一番きつかったこと</div>
                     <p class="text-gray-800 whitespace-pre-line">{{ $log->hardest_text ?: '—' }}</p>
                 </div>
                 <div>
-                    <div class="text-sm text-gray-500 mb-1">一言まとめ</div>
+                    <div class="text-sm text-gray-600 mb-1">一言まとめ</div>
                     <p class="text-gray-800">{{ $log->summary_text ?: '—' }}</p>
                 </div>
             </section>
@@ -152,18 +152,18 @@
                 <h3 class="font-semibold text-gray-800 mb-3">チェック</h3>
                 @php $byCat = $log->checklistSelections->groupBy(fn ($s) => $s->option->category->name); @endphp
                 @if ($byCat->isEmpty())
-                    <p class="text-sm text-gray-400">選択はありません。</p>
+                    <p class="text-sm text-gray-500">選択はありません。</p>
                 @else
                     <div class="space-y-3">
                         @foreach ($byCat as $catName => $selections)
                             <div>
-                                <div class="text-sm text-gray-500 mb-1">{{ $catName }}</div>
+                                <div class="text-sm text-gray-600 mb-1">{{ $catName }}</div>
                                 <div class="flex flex-wrap gap-2">
                                     @foreach ($selections as $s)
                                         <span class="inline-block px-2 py-1 text-xs bg-gray-100 text-gray-700 rounded">
                                             {{ $s->option->label }}{{ $s->detail_text ? '：'.$s->detail_text : '' }}
                                             @if ($s->duration_min !== null || $s->effect_score !== null)
-                                                <span class="ml-1 text-gray-500">
+                                                <span class="ml-1 text-gray-600">
                                                     （{{ collect([
                                                         \App\Support\DurationBuckets::describe($s->duration_min),
                                                         $s->effect_score === null ? null

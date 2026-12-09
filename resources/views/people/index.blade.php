@@ -5,7 +5,7 @@
 
     <div class="py-8">
         <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-            <p class="text-sm text-gray-500">
+            <p class="text-sm text-gray-600">
                 「誰との関わりで消耗しているか」を集計するためのタグです。上層部・特定のメンバーなど、
                 自分にとって意味のある単位で登録してください。無効化しても過去のログは保持されます。
             </p>
@@ -31,7 +31,7 @@
                         @enderror
                     </div>
                 @empty
-                    <p class="p-6 text-sm text-gray-500">相手タグがありません。下から追加してください。</p>
+                    <p class="p-6 text-sm text-gray-600">相手タグがありません。下から追加してください。</p>
                 @endforelse
             </div>
 
@@ -54,8 +54,8 @@
                         @foreach ($people as $person)
                             <li class="flex items-center gap-2 border border-gray-200 rounded-md px-3 py-2" data-id="{{ $person->id }}">
                                 <span class="flex-1 text-sm">{{ $person->name }}</span>
-                                <button type="button" class="text-gray-400 hover:text-gray-700" data-move="up">▲</button>
-                                <button type="button" class="text-gray-400 hover:text-gray-700" data-move="down">▼</button>
+                                <button type="button" class="text-gray-500 hover:text-gray-700" data-move="up">▲</button>
+                                <button type="button" class="text-gray-500 hover:text-gray-700" data-move="down">▼</button>
                                 <input type="hidden" name="order[]" value="{{ $person->id }}">
                             </li>
                         @endforeach
