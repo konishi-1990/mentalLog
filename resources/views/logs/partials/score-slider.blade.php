@@ -22,7 +22,7 @@
         <label for="{{ $key }}" class="text-sm font-medium text-gray-700">
             {{ $label }}
             @if ($hint)
-                <span class="ml-1 text-xs font-normal text-gray-500">（{{ $hint }}）</span>
+                <span class="ml-1 text-xs font-normal text-green-600">（{{ $hint }}）</span>
             @endif
         </label>
         <span id="{{ $key }}_out"
