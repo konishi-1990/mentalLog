@@ -15,7 +15,7 @@
     </div>
     <div>
         <label class="block text-sm font-medium text-gray-700 mb-1">
-            パスワード @if ($user) <span class="text-xs text-gray-400">（変更する場合のみ）</span> @endif
+            パスワード @if ($user) <span class="text-xs text-gray-500">（変更する場合のみ）</span> @endif
         </label>
         <input type="password" name="password" class="w-full rounded-md border-gray-300 text-sm">
         @error('password') <p class="text-sm text-red-600 mt-1">{{ $message }}</p> @enderror
@@ -44,6 +44,6 @@
 
     <div class="flex items-center gap-3 pt-2">
         <button class="px-4 py-2 text-sm bg-indigo-600 text-white rounded-md hover:bg-indigo-700">保存</button>
-        <a href="{{ route('admin.users.index') }}" class="text-sm text-gray-500 hover:underline">キャンセル</a>
+        <a href="{{ route('admin.users.index') }}" class="text-sm text-gray-600 hover:underline">キャンセル</a>
     </div>
 </div>

@@ -84,8 +84,8 @@ function seededLabels(string $categoryCode): array
 }
 
 it('本番で管理画面から追加された選択肢を、本番と同じ並び順で含む', function () {
-    // 管理画面で末尾に追加されたものを seeder に取り込む。
-    // 位置を変えると seeder 実行時に本番の並び順が崩れる（plan-app-improvement-202610.md Step 1）。
+    // 管理画面で末尾に追加されたものを seeder に取り込む（新規 DB での初期順）。
+    // 既存 DB の並び順は管理画面のドラッグ＆ドロップで変え、seeder は上書きしない（plans/202612/plan-ui-fixes.md §4）。
     expect(seededLabels('thought_habit'))->toBe([
         '全部ダメだと思った（0-100思考）',
         '自分のせいだと思いすぎた',
@@ -151,4 +151,17 @@ it('seeder に無い選択肢（管理画面で追加）は再実行しても残
 
     expect($adminAdded->fresh()->sort_order)->toBe(9)
         ->and($adminAdded->fresh()->is_active)->toBeTrue();
+});
+
+it('管理画面で並べ替えた順番は seeder を再実行しても保持される', function () {
+    $category = ChecklistCategory::where('code', 'thought_habit')->first();
+    $ids = ChecklistOption::where('category_id', $category->id)->orderBy('sort_order')->pluck('id')->all();
+    foreach (array_reverse($ids) as $i => $id) {
+        ChecklistOption::whereKey($id)->update(['sort_order' => $i + 1]);
+    }
+
+    Artisan::call('db:seed', ['--class' => 'ChecklistOptionSeeder', '--force' => true]);
+
+    expect(ChecklistOption::where('category_id', $category->id)->orderBy('sort_order')->pluck('id')->all())
+        ->toBe(array_reverse($ids));
 });

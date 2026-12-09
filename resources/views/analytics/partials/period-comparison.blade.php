@@ -21,7 +21,7 @@
 <section class="bg-white rounded-lg border border-gray-200 p-6 space-y-6">
     <div>
         <h3 class="font-semibold text-gray-800 mb-1">期間比較</h3>
-        <p class="text-xs text-gray-400">
+        <p class="text-xs text-gray-500">
             区切り日 {{ $cmp['pivot'] }} の前（{{ $cmp['before']['from'] }}〜{{ $cmp['before']['to'] }}）と
             後（{{ $cmp['after']['from'] }}〜{{ $cmp['after']['to'] }}）を比べます。区切り日当日は「後」に入ります。
         </p>
@@ -29,7 +29,7 @@
 
     <div class="overflow-x-auto">
         <table class="min-w-full text-sm">
-            <thead class="text-gray-500">
+            <thead class="text-gray-600">
                 <tr>
                     <th class="py-2 pr-4 text-left font-normal"></th>
                     <th class="py-2 pr-4 text-right font-normal">前</th>
@@ -40,9 +40,9 @@
             <tbody class="divide-y divide-gray-100">
                 <tr>
                     <td class="py-2 pr-4 text-gray-700">記録率</td>
-                    <td class="py-2 pr-4 text-right text-gray-700">{{ $pct($cmp['before']['rate']) }} <span class="text-xs text-gray-400">({{ $cmp['before']['logged_days'] }}/{{ $cmp['before']['total_days'] }})</span></td>
-                    <td class="py-2 pr-4 text-right text-gray-700">{{ $pct($cmp['after']['rate']) }} <span class="text-xs text-gray-400">({{ $cmp['after']['logged_days'] }}/{{ $cmp['after']['total_days'] }})</span></td>
-                    <td class="py-2 text-right text-gray-500">{{ $diff($cmp['before']['rate'], $cmp['after']['rate'], true) }}</td>
+                    <td class="py-2 pr-4 text-right text-gray-700">{{ $pct($cmp['before']['rate']) }} <span class="text-xs text-gray-500">({{ $cmp['before']['logged_days'] }}/{{ $cmp['before']['total_days'] }})</span></td>
+                    <td class="py-2 pr-4 text-right text-gray-700">{{ $pct($cmp['after']['rate']) }} <span class="text-xs text-gray-500">({{ $cmp['after']['logged_days'] }}/{{ $cmp['after']['total_days'] }})</span></td>
+                    <td class="py-2 text-right text-gray-600">{{ $diff($cmp['before']['rate'], $cmp['after']['rate'], true) }}</td>
                 </tr>
                 @foreach (\App\Services\AnalyticsService::METRIC_LABELS as $key => $label)
                     @continue($cmp['before']['avg'][$key] === null && $cmp['after']['avg'][$key] === null)
@@ -50,14 +50,14 @@
                         <td class="py-2 pr-4 text-gray-700">{{ $label }}</td>
                         <td class="py-2 pr-4 text-right text-gray-700">{{ $num($cmp['before']['avg'][$key]) }}</td>
                         <td class="py-2 pr-4 text-right font-medium text-gray-800">{{ $num($cmp['after']['avg'][$key]) }}</td>
-                        <td class="py-2 text-right text-gray-500">{{ $diff($cmp['before']['avg'][$key], $cmp['after']['avg'][$key]) }}</td>
+                        <td class="py-2 text-right text-gray-600">{{ $diff($cmp['before']['avg'][$key], $cmp['after']['avg'][$key]) }}</td>
                     </tr>
                 @endforeach
                 <tr>
                     <td class="py-2 pr-4 text-gray-700">回復行動「何もできてない」</td>
                     <td class="py-2 pr-4 text-right text-gray-700">{{ $pct($cmp['before']['no_recovery_rate']) }}</td>
                     <td class="py-2 pr-4 text-right font-medium text-gray-800">{{ $pct($cmp['after']['no_recovery_rate']) }}</td>
-                    <td class="py-2 text-right text-gray-500">{{ $diff($cmp['before']['no_recovery_rate'], $cmp['after']['no_recovery_rate'], true) }}</td>
+                    <td class="py-2 text-right text-gray-600">{{ $diff($cmp['before']['no_recovery_rate'], $cmp['after']['no_recovery_rate'], true) }}</td>
                 </tr>
             </tbody>
         </table>
@@ -70,18 +70,18 @@
         ] as $block)
             <div>
                 <h4 class="text-sm font-semibold text-gray-700">{{ $block['title'] }}</h4>
-                <p class="text-xs text-gray-400 mb-2">{{ $block['note'] }}。選べなかった期間は「—」。</p>
+                <p class="text-xs text-gray-500 mb-2">{{ $block['note'] }}。選べなかった期間は「—」。</p>
                 @if (empty($block['rows']))
-                    <p class="text-sm text-gray-400">データがありません。</p>
+                    <p class="text-sm text-gray-500">データがありません。</p>
                 @else
                     <table class="min-w-full text-sm">
                         <tbody class="divide-y divide-gray-100">
                             @foreach ($block['rows'] as $row)
                                 <tr>
                                     <td class="py-1.5 pr-3 text-gray-700">{{ $row[$block['key']] }}</td>
-                                    <td class="py-1.5 pr-3 text-right text-gray-500">{{ $pct($row['before_rate']) }}</td>
+                                    <td class="py-1.5 pr-3 text-right text-gray-600">{{ $pct($row['before_rate']) }}</td>
                                     <td class="py-1.5 pr-3 text-right text-gray-800">{{ $pct($row['after_rate']) }}</td>
-                                    <td class="py-1.5 text-right text-xs text-gray-400">{{ $diff($row['before_rate'], $row['after_rate'], true) }}</td>
+                                    <td class="py-1.5 text-right text-xs text-gray-500">{{ $diff($row['before_rate'], $row['after_rate'], true) }}</td>
                                 </tr>
                             @endforeach
                         </tbody>

@@ -8,6 +8,9 @@ namespace App\Support;
  * 分の自由入力は本番28日分すべて未入力だった。効果測定に必須なのは「効いた感」のほうなので、
  * こちらは任意入力のまま、代表値を選ぶだけにして負担を下げる。
  * 保存値は分（既存カラムのまま）。
+ *
+ * 2026-12: 長時間の回復行動（温泉・バンド練習など）が選べないため 〜2時間 / 〜3時間 / 3時間以上 を追加。
+ * 旧「1時間以上」の保存値 120 はそのまま「〜2時間」として扱う（過去の実時間は不明のため。plans/202612/plan-ui-fixes.md §3）。
  */
 class DurationBuckets
 {
@@ -17,7 +20,11 @@ class DurationBuckets
 
     public const HOUR = 60;
 
-    public const OVER_HOUR = 120;
+    public const TWO_HOURS = 120;
+
+    public const THREE_HOURS = 180;
+
+    public const OVER_THREE_HOURS = 240;
 
     /**
      * @return array<int, string> 保存値（分） => 表示ラベル（表示順）
@@ -28,7 +35,9 @@ class DurationBuckets
             self::QUARTER_HOUR => '〜15分',
             self::HALF_HOUR => '〜30分',
             self::HOUR => '〜1時間',
-            self::OVER_HOUR => '1時間以上',
+            self::TWO_HOURS => '〜2時間',
+            self::THREE_HOURS => '〜3時間',
+            self::OVER_THREE_HOURS => '3時間以上',
         ];
     }
 
