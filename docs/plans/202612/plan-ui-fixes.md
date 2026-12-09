@@ -186,6 +186,7 @@
 | 3 | かけた時間に 〜2時間・〜3時間・3時間以上 | 120 / 180 / 240 分。`OVER_HOUR` 定数は `TWO_HOURS` に改名 |
 | 4 | ドラッグ＆ドロップ並べ替え | `PATCH admin/checklist/reorder`。web ルートの検証エラーは通常リダイレクトになる（`shouldRenderJsonWhen` は `api/*` のみ）ため、`ReorderChecklistOptionsRequest::failedValidation()` で JSON 422 を返す |
 | 2 | グレー文字を一段濃く | 18 ファイル・136 箇所。暗い背景上のグレー文字は無かった |
+| 追加 | スライダー補足を緑に | ログ入力画面のスライダー補足（「（高いときつい）」など7項目）を `text-green-600` に。赤 400〜700・緑 400〜700 を見比べて決定 |
 
 - テスト: 399 件成功。`tests/Feature/ExampleTest.php`（`/` が 200 を期待）は変更前から失敗している既存の問題で、今回の変更とは無関係（`/` はログイン画面へリダイレクトする）。
 - `npm audit` の指摘（browserslist / nanoid など）は既存の開発依存のもので、SortableJS 追加とは無関係。
