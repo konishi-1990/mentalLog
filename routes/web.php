@@ -46,6 +46,8 @@ Route::middleware('auth')->group(function () {
 // 管理者機能
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::resource('users', AdminUserController::class)->except('show');
+    // resource の {checklist} より前に定義する
+    Route::patch('checklist/reorder', [ChecklistOptionController::class, 'reorder'])->name('checklist.reorder');
     Route::resource('checklist', ChecklistOptionController::class)
         ->only(['index', 'store', 'update', 'destroy']);
 });

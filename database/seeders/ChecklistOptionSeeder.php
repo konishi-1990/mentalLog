@@ -18,8 +18,8 @@ class ChecklistOptionSeeder extends Seeder
                 ['label' => '同時に全部解決しようとした'],
                 ['label' => '何も考えたくなくなった'],
                 ['label' => '特になし', 'is_none' => true],
-                // 以下は本番の管理画面で末尾に追加されたもの。位置を変えると
-                // seeder 実行時に本番の並び順が崩れるため、追加された順のまま末尾に置く。
+                // 以下は本番の管理画面で末尾に追加されたもの。
+                // 並び順は管理画面で変える（seeder は既存行の sort_order を上書きしない）。
                 ['label' => '激しく無駄な妄想してしまう'],
                 ['label' => '関係がめんどくさい'],
                 ['label' => '被害妄想がひどい'],
@@ -62,15 +62,20 @@ class ChecklistOptionSeeder extends Seeder
             $category = ChecklistCategory::where('code', $categoryCode)->firstOrFail();
 
             foreach ($options as $i => $option) {
-                ChecklistOption::updateOrCreate(
+                $model = ChecklistOption::firstOrNew(
                     ['category_id' => $category->id, 'label' => $option['label']],
-                    [
-                        'requires_text' => $option['requires_text'] ?? false,
-                        'is_none' => $option['is_none'] ?? false,
-                        'sort_order' => $i + 1,
-                        'is_active' => true,
-                    ],
                 );
+                $model->fill([
+                    'requires_text' => $option['requires_text'] ?? false,
+                    'is_none' => $option['is_none'] ?? false,
+                    'is_active' => true,
+                ]);
+                // 並び順は管理画面（ドラッグ＆ドロップ）で変えられるため、既存行の sort_order は上書きしない。
+                // 新規作成時だけ配列順を初期値にする。
+                if (! $model->exists) {
+                    $model->sort_order = $i + 1;
+                }
+                $model->save();
             }
         }
     }

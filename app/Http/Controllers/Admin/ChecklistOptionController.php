@@ -3,11 +3,14 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\ReorderChecklistOptionsRequest;
 use App\Http\Requests\Admin\StoreChecklistOptionRequest;
 use App\Http\Requests\Admin\UpdateChecklistOptionRequest;
 use App\Models\ChecklistCategory;
 use App\Models\ChecklistOption;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class ChecklistOptionController extends Controller
@@ -52,5 +55,23 @@ class ChecklistOptionController extends Controller
         $checklist->update(['is_active' => false]);
 
         return redirect()->route('admin.checklist.index')->with('status', '選択肢を無効化しました。');
+    }
+
+    /**
+     * カテゴリ内の並び順を、送られた ID の順に 1..n で振り直す（ドラッグ＆ドロップから非同期で呼ぶ）。
+     */
+    public function reorder(ReorderChecklistOptionsRequest $request): JsonResponse
+    {
+        $categoryId = $request->integer('category_id');
+
+        DB::transaction(function () use ($request, $categoryId) {
+            foreach (array_values($request->input('ids')) as $i => $id) {
+                ChecklistOption::whereKey($id)
+                    ->where('category_id', $categoryId)
+                    ->update(['sort_order' => $i + 1]);
+            }
+        });
+
+        return response()->json(['ok' => true]);
     }
 }
