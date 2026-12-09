@@ -17,7 +17,7 @@
         'stress' => ['label' => 'ストレス', 'default' => 5, 'hint' => '高いときつい'],
         'fatigue' => ['label' => '疲労度', 'default' => 5, 'hint' => '高いと疲れている', 'optional' => $fatigueOptional],
         // ストレスの裏返し（余裕 ≒ 11 − ストレス）として付けられていたため、問いを言い換えた（report-202611.md §2）
-        'mental_capacity' => ['label' => 'メンタル余裕', 'default' => 5, 'hint' => 'あと1つ面倒が来ても受け止められるか・ストレスとは別に付ける'],
+        'mental_capacity' => ['label' => 'メンタル余裕', 'default' => 5, 'hint' => '高いと余裕あり・あと1つ面倒が来ても受け止められるか・ストレスとは別に付ける'],
     ];
 
     // 「くわしく」内の任意項目。触らなければ送信されず NULL のまま保存される。
