@@ -42,11 +42,11 @@
             <section class="bg-white rounded-lg border border-gray-200 p-6">
                 <h3 class="font-semibold text-gray-800 mb-4">直近14日の推移</h3>
                 @if ($series->isEmpty())
-                    <p class="text-sm text-gray-400">まだデータがありません。ログを記録すると推移が表示されます。</p>
+                    <p class="text-sm text-gray-500">まだデータがありません。ログを記録すると推移が表示されます。</p>
                 @else
                     <canvas id="trendChart" height="90"></canvas>
                     @if ($fatigueSince)
-                        <p class="mt-2 text-xs text-gray-400">{{ $fatigueSince->format('m/d') }} から体力 → 疲労度（高いと疲れている）に切り替えました。</p>
+                        <p class="mt-2 text-xs text-gray-500">{{ $fatigueSince->format('m/d') }} から体力 → 疲労度（高いと疲れている）に切り替えました。</p>
                     @endif
                 @endif
             </section>
@@ -54,18 +54,18 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {{-- 睡眠 × メンタル余裕（今回いちばん検証したい仮説） --}}
                 <section class="bg-white rounded-lg border border-gray-200 p-6">
-                    <h3 class="text-sm text-gray-500 mb-2">睡眠時間 × メンタル余裕</h3>
+                    <h3 class="text-sm text-gray-600 mb-2">睡眠時間 × メンタル余裕</h3>
                     @if ($sleepMental === null || $sleepMental['r'] === null)
                         <p class="text-3xl font-bold text-gray-300">—</p>
-                        <p class="mt-1 text-xs text-gray-400">
+                        <p class="mt-1 text-xs text-gray-500">
                             睡眠時間の入力が {{ $sleepMental['n'] ?? 0 }}件。2件以上たまると相関が出ます。
                         </p>
                     @else
-                        <p class="text-3xl font-bold {{ abs($sleepMental['r']) >= 0.55 ? 'text-gray-800' : 'text-gray-500' }}">
+                        <p class="text-3xl font-bold {{ abs($sleepMental['r']) >= 0.55 ? 'text-gray-800' : 'text-gray-600' }}">
                             {{ number_format($sleepMental['r'], 2) }}
-                            <span class="text-base font-normal text-gray-400">r</span>
+                            <span class="text-base font-normal text-gray-500">r</span>
                         </p>
-                        <p class="mt-1 text-xs text-gray-400">
+                        <p class="mt-1 text-xs text-gray-500">
                             入力済み {{ $sleepMental['n'] }}件。
                             {{ abs($sleepMental['r']) >= 0.55 ? 'はっきりした関係が出ています。' : 'まだ傾向どまりです。' }}
                         </p>
@@ -74,22 +74,22 @@
 
                 {{-- 直近ストレス平均 --}}
                 <section class="bg-white rounded-lg border border-gray-200 p-6">
-                    <h3 class="text-sm text-gray-500 mb-2">直近14日のストレス平均</h3>
+                    <h3 class="text-sm text-gray-600 mb-2">直近14日のストレス平均</h3>
                     <p class="text-3xl font-bold text-gray-800">
                         {{ $recentStress !== null ? number_format($recentStress, 1) : '—' }}
-                        <span class="text-base font-normal text-gray-400">/ 10</span>
+                        <span class="text-base font-normal text-gray-500">/ 10</span>
                     </p>
                 </section>
 
                 {{-- よく出る思考のクセ --}}
                 <section class="bg-white rounded-lg border border-gray-200 p-6">
-                    <h3 class="text-sm text-gray-500 mb-2">よく出る思考のクセ TOP3</h3>
+                    <h3 class="text-sm text-gray-600 mb-2">よく出る思考のクセ TOP3</h3>
                     @if ($topHabits->isEmpty())
-                        <p class="text-sm text-gray-400">データがありません。</p>
+                        <p class="text-sm text-gray-500">データがありません。</p>
                     @else
                         <ol class="space-y-1 text-sm text-gray-700 list-decimal list-inside">
                             @foreach ($topHabits as $h)
-                                <li>{{ $h->label }} <span class="text-gray-400">（{{ $h->total }}回）</span></li>
+                                <li>{{ $h->label }} <span class="text-gray-500">（{{ $h->total }}回）</span></li>
                             @endforeach
                         </ol>
                     @endif

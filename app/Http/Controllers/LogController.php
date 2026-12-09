@@ -6,6 +6,7 @@ use App\Http\Requests\LogFilterRequest;
 use App\Http\Requests\StoreLogRequest;
 use App\Http\Requests\UpdateLogRequest;
 use App\Models\ChecklistCategory;
+use App\Models\ChecklistOption;
 use App\Models\Log;
 use App\Models\User;
 use App\Services\LogService;
@@ -50,10 +51,20 @@ class LogController extends Controller
             $query->when($filters[$maxKey] ?? null, fn ($q, $v) => $q->where($column, '<=', $v));
         }
 
+        // 回復行動（いずれかを含む = OR）
+        $query->when($filters['recovery'] ?? null, fn ($q, $ids) => $q->whereHas(
+            'checklistSelections',
+            fn ($s) => $s->whereIn('checklist_option_id', $ids),
+        ));
+
         $logs = $query->orderByDesc('logged_on')->paginate(20)->withQueryString();
         $users = $isAdmin ? User::orderBy('name')->get(['id', 'name']) : collect();
+        $recoveryOptions = ChecklistOption::whereRelation('category', 'code', 'recovery_action')
+            ->where('is_active', true)
+            ->orderBy('sort_order')
+            ->get(['id', 'label']);
 
-        return view('logs.index', compact('logs', 'users', 'filters', 'isAdmin'));
+        return view('logs.index', compact('logs', 'users', 'filters', 'isAdmin', 'recoveryOptions'));
     }
 
     public function create(Request $request): View

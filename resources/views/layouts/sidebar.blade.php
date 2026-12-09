@@ -31,7 +31,7 @@
             && collect($adminMenu)->contains(fn ($m) => Route::has($m['route'])); @endphp
         @if ($hasAdmin)
             <div class="pt-4 mt-4 border-t border-gray-200">
-                <p class="px-3 pb-1 text-xs font-semibold text-gray-400 uppercase tracking-wider">管理</p>
+                <p class="px-3 pb-1 text-xs font-semibold text-gray-500 uppercase tracking-wider">管理</p>
                 @foreach ($adminMenu as $item)
                     @include('layouts.partials.nav-item', $item)
                 @endforeach
